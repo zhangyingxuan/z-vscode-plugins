@@ -57,6 +57,13 @@ export function activate(context: vscode.ExtensionContext) {
     ),
   );
 
+  // 窗口恢复焦点时补刷一次，避免系统休眠期间错过定时刷新。
+  context.subscriptions.push(
+    vscode.window.onDidChangeWindowState(({ focused }) => {
+      if (focused) refresh();
+    }),
+  );
+
   // 首次拉取
   refresh();
   // 定时刷新
